@@ -1,0 +1,10 @@
+N=10 s=0 k=0 eligible=11180820 respecting=11022480
+N=10 s=1 k=0 eligible=228954600 respecting=226346400
+N=10 s=2 k=0 eligible=1427932800 respecting=1094990400
+N=10 s=2 k=1 eligible=208656000 respecting=202305600
+N=10 s=3 k=0 eligible=3010089600 respecting=1242864000
+N=10 s=3 k=1 eligible=1632960000 respecting=976147200
+N=10 s=4 k=0 eligible=1763596800 respecting=337478400
+N=10 s=4 k=1 eligible=2286144000 respecting=642297600
+N=10 s=4 k=2 eligible=204120000 respecting=57607200
+N=10 TOTAL eligible=10773634620 respecting=4791059280

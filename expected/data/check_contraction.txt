@@ -1,0 +1,6 @@
+Labelled cubic graphs on eight vertices: 19355
+one edge: 810 distinct labelled quotients, 6 preimages each
+two edges: 31 distinct labelled quotients, 36 preimages each
+two-edge path: 12 distinct labelled quotients, 30 preimages each
+Root occupancy formula agrees with direct subset enumeration for N=4,6 and s=0,...,4.
+Target degree tail bound holds in all 66 rational comparisons.

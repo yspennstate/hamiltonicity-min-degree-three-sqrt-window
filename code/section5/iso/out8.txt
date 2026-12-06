@@ -1,0 +1,6 @@
+N=8 s=0 k=0 eligible=19355 respecting=19320
+N=8 s=1 k=0 eligible=272160 respecting=272160
+N=8 s=2 k=0 eligible=937440 respecting=720720
+N=8 s=2 k=1 eligible=120960 respecting=120960
+N=8 s=3 k=0 eligible=725760 respecting=282240
+N=8 TOTAL eligible=2075675 respecting=1415400

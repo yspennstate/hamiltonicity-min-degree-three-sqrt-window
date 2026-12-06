@@ -1,0 +1,618 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Pois}{\operatorname{Poisson}}
+
+\title[Hamiltonicity in the square-root near-cubic window]{Hamiltonicity of random minimum-degree-three graphs in the square-root window above the cubic threshold}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+Let $G_{n,m}^{\delta\ge 3}$ be a uniformly random simple labelled graph on $n$ vertices with $m$ edges and minimum degree at least $3$, and put $s = 2m - 3n$. We prove that along any admissible sequence with $0 \le s = O(\sqrt{n})$, the graph $G_{n,m}^{\delta\ge 3}$ is Hamiltonian with probability tending to $1$, covering both parities of $n$. When $s/\sqrt{n}\to a\in [0,\infty)$, the maximum degree of $G_{n,m}^{\delta\ge 3}$ is at most $5$ with probability $1-o(1)$, and the number of degree-$5$ vertices converges in distribution to $\Pois(4a^2/5)$. In the uniformly relabelled quotient obtained by contracting $s$ coherently oriented marked edges in a random simple cubic graph on $n+s$ vertices, the degree-$5$ count converges to $\Pois(2a^2/3)$, and the two ensembles are mutually contiguous.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}
+
+For integers $n\ge 4$ and $m$ satisfying $3n \le 2m \le n(n-1)$, let $\Omega_{n,m}$ be the set of all simple labelled graphs on $[n]=\{1,\ldots,n\}$ with $m$ edges and minimum degree at least $3$, and let $G_{n,m}^{\delta\ge 3}$ be a uniformly random element of $\Omega_{n,m}$. Write
+\[
+ s = 2m - 3n \ge 0
+\]
+for the total degree excess above $3n$. At the cubic endpoint $s=0$ (so $n$ is even and $m=3n/2$), Robinson and Wormald~\cite{RW92} proved that a uniformly random cubic graph is Hamiltonian with probability tending to $1$. Frieze~\cite{FriezeICM,FriezeBib} and Bohman and Frieze~\cite{BF09} conjectured that the same holds at every fixed edge density $c = m/n \ge 3/2$:
+\[
+ \lim_{n\to\infty}\Pb\bigl(G_{n,\lfloor cn\rfloor}^{\delta\ge 3}\text{ is Hamiltonian}\bigr) = 1 \qquad (c \ge 3/2).
+\]
+Bollob\'as, Cooper, Fenner and Frieze~\cite{BCFF00} proved Hamiltonicity of $G^{\delta\ge k}_{n,cn}$ for $c$ large enough; Frieze~\cite{Fri14} brought the bound for $k=3$ down to $c\ge 10$, and Anastos and Frieze~\cite{AF20} established the conjecture for $c > 2.662\ldots$, the constant coming from the analysis of P\'osa sets by Frieze and Pittel~\cite{FP13}. The fixed-density range $c\in (3/2, 2.662]$ remains open. Part of the motivation is that the $3$-core of $G_{n,m}$ has the law of $G^{\delta\ge 3}_{\nu,\mu}$; Krivelevich, Lubetzky and Sudakov~\cite{KLS14} proved that $k$-cores are Hamiltonian at birth for $k\ge 15$, and for minimum degree four the analogous statement at $m>2n$ is due to Anastos~\cite{Ana21}. Existing fixed-degree-sequence Hamiltonicity theorems do not cover the near-cubic regime either: Cooper, Frieze, and Krivelevich~\cite{CFK10} require sufficiently large average degree, and Johansson~\cite{Johansson20} requires minimum degree at least $4$. Wormald~\cite[Conjecture~2.27]{Wor99} conjectures that $G_{n,\mathbf d}$ is a.a.s.\ Hamiltonian whenever $3\le d_i\le D$ for a fixed $D$, and notes that the case of degrees $3$ and $4$ is already open. Robinson and Wormald~\cite[Corollary~1]{RW01} deduced the Hamiltonicity of random claw-free cubic graphs~\cite{MPRR03} from their theorem on Hamilton cycles through prescribed edges, by an exact counting of the graphs that arise from a cubic graph with marked edges; the proof below follows the same scheme.
+
+We establish Hamiltonicity in the varying-density window $0 \le s = O(\sqrt{n})$ immediately above the cubic threshold, together with the limiting degree-five distribution and a contiguity equivalence with contracted marked cubic graphs.
+
+\begin{theorem}[Hamiltonicity in the square-root window]\label{thm:ham}
+Let $(n_r, m_r)_{r\ge 1}$ be any sequence of integers with $n_r\to\infty$ and $0 \le s_r = 2m_r - 3n_r = O(\sqrt{n_r})$. Then
+\[
+ \lim_{r\to\infty}\Pb\bigl(G_{n_r, m_r}^{\delta\ge 3}\text{ is Hamiltonian}\bigr) = 1.
+\]
+In particular, both parities of $n_r$ are covered whenever $m_r\in\Z$ and $2m_r\ge 3n_r$.
+\end{theorem}
+
+To state the profile limit and contiguity theorem, put $N = n + s$. Note that $N = n + (2m - 3n) = 2(m - n)$ is always even whenever $m$ is an integer. Consider a uniformly random simple cubic graph $C$ on $[N]$ together with $s$ uniformly chosen distinct edges oriented independently by fair coins; this is the oriented marked cubic model $\Gamma^{(s)}_{N,3}$ of Robinson and Wormald~\cite{RW01}. Let $B$ be the coherence event that no vertex of $C$ is incident to two marked edges both pointing in or both pointing out. When every connected component of the marked subgraph is a coherently oriented path of $1$ or $2$ edges (and there are no other marked components), contracting each marked path to a single vertex leaves a multigraph on $N - s = n$ vertices of degrees in $\{3,4,5\}$. Let $E$ be the event that the marked edges form vertex-disjoint coherently oriented paths of length at most $2$ and the resulting contracted multigraph is simple. Given $E$, let $Q_{n,m}$ be the random labelled simple graph on $[n]$ obtained by assigning labels from $[n]$ to the $n$ contracted vertices uniformly at random. As we show in Lemma~\ref{lem:coherence}, conditioned on $B$ in $\Gamma^{(s)}_{N,3}$ the event $E$ holds with probability $1-o(1)$, so $Q_{n,m}$ agrees up to $o(1)$ total variation distance with the uniformly relabelled quotient of $\Gamma^{(s)}_{N,3}$ conditioned on $B$.
+
+\begin{theorem}[Degree-five Poisson limits and mutual contiguity]\label{thm:poisson}
+Let $(n,m)$ vary with $n\to\infty$, $m\in\Z$, $s = 2m - 3n \ge 0$, and $s/\sqrt{n}\to a \in [0,\infty)$. Write $K_5(G)$ for the number of vertices of degree $5$ in a graph $G$.
+\begin{enumerate}
+\item[(a)] With probability $1-o(1)$, the maximum degree of $G_{n,m}^{\delta\ge 3}$ is at most $5$, and
+\[
+ K_5\bigl(G_{n,m}^{\delta\ge 3}\bigr) \xrightarrow{\ d\ } \Pois\!\left(\frac{4a^2}{5}\right)
+\]
+(interpreted as the point mass at $0$ when $a=0$).
+\item[(b)] In the uniformly relabelled marked cubic quotient $Q_{n,m}$,
+\[
+ K_5(Q_{n,m}) \xrightarrow{\ d\ } \Pois\!\left(\frac{2a^2}{3}\right),
+\]
+and the sequences of labelled graph laws $(G_{n,m}^{\delta\ge 3})$ and $(Q_{n,m})$ are mutually contiguous: for any sequence of events $A_n \subseteq \Omega_{n,m}$, $\Pb(G_{n,m}^{\delta\ge 3}\in A_n)\to 0$ if and only if $\Pb(Q_{n,m}\in A_n)\to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope and fixed-density boundary]\label{rem:scope}
+Theorem~\ref{thm:ham} is the first Hamiltonicity result for $G_{n,m}^{\delta\ge 3}$ in the edge-count regime strictly above $3n/2$ and below $2.662n$, though in a varying-density window where $m/n = 3/2 + O(n^{-1/2}) \to 3/2$. At any fixed density $c > 3/2$ one has $s = (2c-3)n = \Theta(n)$; there the coherence probability in $\Gamma^{(s)}_{N,3}$ should decay like $e^{-\Theta(n)}$ (heuristically: with $s=\Theta(n)$ marks, $\Theta(n)$ vertices carry two marked half-edges of distinct marked edges), and the present conditioning argument gives no lower bound on the probability of the required marked-path profiles. Frieze's conjecture for fixed $c \in (3/2, 2.662]$ remains open.
+\end{remark}
+
+\begin{remark}[Role of exchangeable quotient labelling]\label{rem:labelling}
+Uniform random relabelling of the $n$ contracted vertices is needed for labelled contiguity in Theorem~\ref{thm:poisson}(b). If instead a deterministic rule always assigned label $1$ to a vertex of maximum degree, then for $s>0$ vertex $1$ would have degree at least $4$ with probability $1$, whereas in the exchangeable target graph $\Pb(\deg(1)\ge 4) \le s/n \to 0$. Isomorphism-invariant properties such as Hamiltonicity do not depend on the labelling convention.
+\end{remark}
+
+The paper is organized as follows. Section~\ref{sec:alloc} derives the exact degree-allocation model for $G_{n,m}^{\delta\ge 3}$, proves the allocation tail bound, and establishes Theorem~\ref{thm:poisson}(a) via uniform simplicity bounds from Janson's theorem~\cite{Janson09}. Section~\ref{sec:marked} analyzes the marked cubic pairing, proves the exact lifting count $N!\,6^{s-2k}\,30^k$, and establishes the coherence probability $\Pb(B) \to e^{-2a^2/3}$ in $\Gamma^{(s)}_{N,3}$ together with the limiting profile masses $\Pb(E_k) \to e^{-2-4a^2/3}(2a^2/3)^k/k!$. Section~\ref{sec:proofs} combines these ingredients with Theorem~1 of Robinson and Wormald~\cite{RW01} to prove Theorems~\ref{thm:ham} and~\ref{thm:poisson}(b). Section~\ref{sec:checks} records exact small-graph enumerations and finite-size numerical checks corroborating the lifting counts, degree-five laws, and simplicity probabilities.
+
+\section{Degree allocation and target profile asymptotics}\label{sec:alloc}
+
+Throughout Sections~\ref{sec:alloc}--\ref{sec:proofs}, fix integers $n\ge 4$ and $m$ with $s = 2m - 3n \ge 0$, and assume $s < n/2$ (which holds for all large $n$ when $s = O(\sqrt{n})$). Let
+\[
+ \mathcal{X}_{n,s} = \Bigl\{x = (x_1,\ldots,x_n)\in \Z_{\ge 0}^n : \sum_{i=1}^n x_i = s\Bigr\},
+ \qquad
+ q(j) = \frac{3!}{(3+j)!} \quad (j\ge 0).
+\]
+Assign each $x\in\mathcal{X}_{n,s}$ the weight $w(x) = \prod_{i=1}^n q(x_i)$, and let $Z_s = \sum_{x\in\mathcal{X}_{n,s}} w(x)$ (with $Z_0 = 1$). Consider the two-stage random multigraph model $\mathcal{M}_{n,m}$:
+\begin{enumerate}
+\item Sample $X = (X_1,\ldots,X_n) \in \mathcal{X}_{n,s}$ with probability $\Pb(X = x) = w(x)/Z_s$, and set $d_i = 3 + X_i$.
+\item Attach $d_i$ labelled half-edges (stubs) to each vertex $i\in [n]$ and pair the $M = \sum_{i=1}^n d_i = 3n + s = 2m$ half-edges uniformly at random (the configuration model).
+\end{enumerate}
+
+\begin{lemma}[Allocation representation and tail bound]\label{lem:alloc}
+Conditioned on simplicity, the multigraph $\mathcal{M}_{n,m}$ has the exact distribution of $G_{n,m}^{\delta\ge 3}$. Moreover, for every integer $t$ with $1\le t\le n$,
+\begin{equation}\label{eq:Zratio}
+ \frac{Z_{t-1}}{Z_t} \le \frac{4t}{n - t + 1},
+\end{equation}
+and for every $i\in [n]$ and integer $h\ge 1$,
+\begin{equation}\label{eq:tail}
+ \Pb(X_i \ge h) \le \left(\frac{s}{n - s + 1}\right)^h
+\end{equation}
+(with $\Pb(X_i\ge h) = 0$ when $h > s$).
+\end{lemma}
+
+This is the standard random-sequence (truncated Poisson) model for graphs with a minimum degree, used by Aronson, Frieze and Pittel~\cite{AFP98} and by Frieze~\cite[Section~3]{Fri14}, with enumeration counterpart by Pittel and Wormald~\cite{PW03}; built on the configuration model of Bender and Canfield~\cite{BC78} and Bollob\'as~\cite{Bol80}.
+
+
+\begin{proof}
+Each fixed simple labelled graph $T\in \Omega_{n,m}$ with degree sequence $d = (3+x_1,\ldots,3+x_n)$ is realized by precisely $\prod_{i=1}^n d_i!$ pairings of the $2m$ labelled half-edges, while the total number of pairings is $(2m-1)!!$, independent of $d$. Hence
+\[
+ \Pb(\mathcal{M}_{n,m} = T)
+ = \frac{1}{Z_s}\prod_{i=1}^n \frac{3!}{d_i!} \cdot \frac{\prod_{i=1}^n d_i!}{(2m-1)!!}
+ = \frac{(3!)^n}{Z_s\,(2m-1)!!},
+\]
+which does not depend on $T$. Conditioning on simplicity therefore yields the uniform law on $\Omega_{n,m}$.
+
+To prove~\eqref{eq:Zratio}, double count pairs $(y,i)$ with $y\in \mathcal{X}_{n,t-1}$ and $y_i = 0$, weighted by $w(y + e_i)$, where $e_i$ is the $i$-th standard basis vector. Every $y\in\mathcal{X}_{n,t-1}$ has at most $t-1$ positive coordinates, hence at least $n - t + 1$ zero coordinates; incrementing any zero coordinate multiplies its weight by $q(1)/q(0) = 1/4$. On the other hand, each $x\in\mathcal{X}_{n,t}$ arises from at most $\#\{i : x_i = 1\} \le t$ such pairs. Therefore
+\[
+ \frac{n - t + 1}{4} Z_{t-1}
+ \le \sum_{y\in\mathcal{X}_{n,t-1}} \sum_{i:\, y_i = 0} w(y + e_i)
+ = \sum_{x\in\mathcal{X}_{n,t}} \#\{i : x_i = 1\}\,w(x)
+ \le t\, Z_t,
+\]
+which gives~\eqref{eq:Zratio}.
+
+For~\eqref{eq:tail}, assume $1 \le h \le s$ (otherwise the left-hand side vanishes). For every integer $j\ge h$,
+\[
+ \frac{q(j)}{q(j-h)} = \frac{(3+j-h)!}{(3+j)!} = \prod_{r=1}^h \frac{1}{3+j-h+r} \le 4^{-h}.
+\]
+The map $x \mapsto x - h e_i$ injects $\{x\in\mathcal{X}_{n,s} : x_i \ge h\}$ into $\mathcal{X}_{n,s-h}$ with $w(x) \le 4^{-h} w(x - h e_i)$. Summing over $x$ and telescoping~\eqref{eq:Zratio} gives
+\[
+ \Pb(X_i \ge h) \le 4^{-h}\frac{Z_{s-h}}{Z_s}
+ = 4^{-h}\prod_{t=s-h+1}^s \frac{Z_{t-1}}{Z_t}
+ \le 4^{-h}\prod_{t=s-h+1}^s \frac{4t}{n-t+1}
+ \le \left(\frac{s}{n-s+1}\right)^h,
+\]
+since $t \le s$ and $n-t+1 \ge n-s+1$ for every $t\in \{s-h+1,\ldots,s\}$.
+\end{proof}
+
+Applying~\eqref{eq:tail} with $h=3$ and a union bound over $i\in [n]$ yields
+\begin{equation}\label{eq:max5_alloc}
+ \Pb(\max_i X_i \ge 3) \le n\left(\frac{s}{n-s+1}\right)^3 = O\!\left(\frac{s^3}{n^2}\right) = o(1)
+\end{equation}
+whenever $s = O(\sqrt{n})$, while $h=2$ gives $\E[\#\{i : X_i \ge 2\}] = O(s^2/n)$.
+
+For $0 \le k \le \lfloor s/2\rfloor$, let $\mathcal{X}_{n,s}^{(k)}$ be the set of vectors $x\in\mathcal{X}_{n,s}$ with $\max_i x_i \le 2$ and exactly $k$ coordinates equal to $2$ (hence $s-2k$ coordinates equal to $1$ and $n-s+k$ equal to $0$), and let $\Omega_{n,m}^{(k)} \subseteq \Omega_{n,m}$ be the set of simple labelled graphs on $[n]$ whose degree sequence has $k$ vertices of degree $5$, $s-2k$ of degree $4$, and $n-s+k$ of degree $3$. Denote falling factorials by $(v)_r = v(v-1)\cdots(v-r+1)$, with $(v)_0 = 1$.
+
+\begin{proposition}[Target simplicity and $\Pois(4a^2/5)$ limit]\label{prop:target_poisson}
+Suppose $s/\sqrt{n}\to a \in [0,\infty)$. Then in the allocation model $\mathcal{M}_{n,m}$, $\Pb(\mathcal{M}_{n,m}\text{ is simple}) \to e^{-2}$. In $G_{n,m}^{\delta\ge 3}$, $\Pb(\max_i \deg(i) \le 5) \to 1$, and for every fixed integer $k\ge 0$,
+\begin{equation}\label{eq:target_pois_k}
+ \lim_{n\to\infty}\Pb\bigl(G_{n,m}^{\delta\ge 3}\in \Omega_{n,m}^{(k)}\bigr)
+ = e^{-4a^2/5}\frac{(4a^2/5)^k}{k!}
+\end{equation}
+(with $0^0 = 1$ at $a=0$). In particular, Theorem~\ref{thm:poisson}(a) holds.
+\end{proposition}
+
+\begin{proof}
+Let $W_k = \sum_{x\in\mathcal{X}_{n,s}^{(k)}} w(x)$. Since $q(0)=1$, $q(1)=1/4$, and $q(2)=1/20$,
+\[
+ W_k = \frac{n!}{k!\,(s-2k)!\,(n-s+k)!}\left(\frac{1}{20}\right)^k \left(\frac{1}{4}\right)^{s-2k}
+\]
+for $0 \le 2k \le s$ (and $W_k = 0$ for $2k > s$). Dividing by $W_0 = \binom{n}{s}4^{-s}$ gives
+\begin{equation}\label{eq:Wk_ratio}
+ \frac{W_k}{W_0}
+ = \frac{s!\,(n-s)!}{k!\,(s-2k)!\,(n-s+k)!}\left(\frac{1/20}{1/16}\right)^k
+ = \frac{(4/5)^k\,(s)_{2k}}{k!\,(n-s+k)_k}.
+\end{equation}
+For each fixed $k\ge 0$, as $s/\sqrt{n}\to a$ we have $(s)_{2k}/(n-s+k)_k \to a^{2k}$, so $W_k/W_0 \to (4a^2/5)^k/k!$. Moreover, since $s < n/2$ and $(n-s+k)_k \ge (n-s+1)^k$, every $k\ge 0$ satisfies the uniform bound
+\[
+ \frac{W_k}{W_0} \le \frac{1}{k!}\left(\frac{4s^2}{5(n-s+1)}\right)^k \le \frac{C_0^k}{k!}
+\]
+for a constant $C_0$ depending only on $\sup_n s/\sqrt{n}$. By dominated convergence,
+\[
+ \frac{1}{W_0}\sum_{k=0}^{\lfloor s/2\rfloor} W_k \longrightarrow e^{4a^2/5}.
+\]
+Because $\sum_{k=0}^{\lfloor s/2\rfloor} W_k = Z_s\,\Pb(\max_i X_i \le 2) = (1-o(1))Z_s$ by~\eqref{eq:max5_alloc}, it follows that for every fixed $k\ge 0$,
+\begin{equation}\label{eq:alloc_k_lim}
+ \Pb\bigl(X \in \mathcal{X}_{n,s}^{(k)}\bigr) = \frac{W_k}{Z_s} \longrightarrow e^{-4a^2/5}\frac{(4a^2/5)^k}{k!}.
+\end{equation}
+
+Next, let $\mathcal{D}_{n,s}^{\le 5}$ be the set of degree sequences $d = (3+x_1,\ldots,3+x_n)$ with $x\in\mathcal{X}_{n,s}$ and $\max_i x_i \le 2$. For any $d\in\mathcal{D}_{n,s}^{\le 5}$ having $k$ entries equal to $5$ and $b = s-2k$ equal to $4$, put
+\[
+ \Lambda(d) = \frac{1}{M}\sum_{i=1}^n \binom{d_i}{2}
+ = \frac{3n + 3b + 7k}{3n+s}
+ = \frac{3n + 3s + k}{3n + s}
+ = 1 + \frac{2s + k}{3n + s}.
+\]
+Since $0 \le k \le s/2$, we have $\Lambda(d) = 1 + O(s/n) \to 1$ uniformly over $d\in\mathcal{D}_{n,s}^{\le 5}$. By the bounded-degree case of Janson's simplicity theorem~\cite[Corollary~1.5]{Janson09}, for any sequence of degree sequences $d^{(n)}\in\mathcal{D}_{n,s}^{\le 5}$ the configuration model is simple with probability $\exp(-\Lambda(d^{(n)})-\Lambda(d^{(n)})^2) + o(1) \to e^{-2}$. By the subsequence criterion, this convergence is uniform over $\mathcal{D}_{n,s}^{\le 5}$:
+\begin{equation}\label{eq:janson_unif}
+ \sup_{d\in\mathcal{D}_{n,s}^{\le 5}} \bigl|\Pb(\mathcal{M}_{n,m}\text{ is simple}\mid d) - e^{-2}\bigr| \longrightarrow 0.
+\end{equation}
+Combining~\eqref{eq:max5_alloc} and~\eqref{eq:janson_unif} yields
+\[
+ \Pb(\mathcal{M}_{n,m}\text{ is simple})
+ = \Pb(\mathcal{M}_{n,m}\text{ is simple},\,\max_i X_i \le 2) + O\bigl(\Pb(\max_i X_i \ge 3)\bigr)
+ \longrightarrow e^{-2}.
+\]
+Conditioning on simplicity via Lemma~\ref{lem:alloc} immediately gives $\Pb(\max_i \deg(i) > 5) = o(1)$ in $G_{n,m}^{\delta\ge 3}$, and by~\eqref{eq:alloc_k_lim} and~\eqref{eq:janson_unif},
+\[
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\in \Omega_{n,m}^{(k)}\bigr)
+ = \frac{\Pb(\mathcal{M}_{n,m}\text{ is simple},\,X\in\mathcal{X}_{n,s}^{(k)})}{\Pb(\mathcal{M}_{n,m}\text{ is simple})}
+ \longrightarrow \frac{e^{-2}\cdot e^{-4a^2/5}(4a^2/5)^k/k!}{e^{-2}}
+ = e^{-4a^2/5}\frac{(4a^2/5)^k}{k!}.
+\]
+Since these limiting probabilities sum to $1$ over $k\ge 0$, they establish convergence in distribution of $K_5(G_{n,m}^{\delta\ge 3})$ to $\Pois(4a^2/5)$.
+\end{proof}
+
+\section{Marked cubic pairings, contraction, and lifting counts}\label{sec:marked}
+
+Put $N = n + s = 2(m-n)$ (always even) and $L = 2s$. Consider the following marked cubic pairing experiment on vertex set $[N]$, where each vertex has $3$ labelled half-edges:
+\begin{enumerate}
+\item Select a subset of $L = 2s$ half-edges uniformly at random from the $3N$ half-edges, pair them uniformly into $s$ marked pairs, and orient each marked pair independently by a fair coin.
+\item Pair the remaining $3N - 2s = 3n + s$ free half-edges uniformly and independently.
+\end{enumerate}
+The total number of outcomes is
+\[
+ \binom{3N}{2s}(2s-1)!!\,2^s\,(3N-2s-1)!!
+ = \frac{(3N)!}{2^{3N/2}(3N/2)!}\binom{3N/2}{s} 2^s
+ = (3N-1)!!\,\binom{3N/2}{s} 2^s,
+\]
+which equals the number of choices of an ordinary cubic pairing $P$ on $[N]$ together with $s$ distinct oriented edges $\vec{M}$ of $P$. Hence the experiment samples $(P,\vec{M})$ uniformly. Since every simple labelled cubic graph $C$ on $[N]$ arises from exactly $(3!)^N$ pairings $P$, conditioning the experiment on the event $S_{\mathrm{orig}}$ that $P$ yields a simple cubic graph produces precisely the Robinson--Wormald oriented marked cubic model $\Gamma^{(s)}_{N,3}$~\cite{RW01}.
+
+Let $D_r$ ($r\in\{0,1,2,3\}$) be the number of cubic vertices in $[N]$ supplying exactly $r$ of the $L$ marked half-edges, so that $D_1 + 2D_2 + 3D_3 = L$. Define the following events in the pairing experiment:
+\begin{itemize}
+\item $B$: no vertex of $[N]$ has two marked edges both pointing into it or both pointing out of it.
+\item $H$: the cubic multigraph is simple and admits a Hamilton cycle that traverses every marked edge in its assigned orientation along a single cyclic orientation of the cycle.
+\item $G_k$ ($k\ge 0$): the $s$ oriented marked edges form $k$ vertex-disjoint coherently oriented two-edge paths and $s-2k$ vertex-disjoint oriented single edges (with $b = s - 2k \ge 0$).
+\item $E_k = G_k \cap \{\text{the contracted multigraph is simple}\}$, where the contracted multigraph $\bar{C}$ is obtained by collapsing each marked component of $G_k$ (and each unmarked vertex) to a single vertex and keeping all free edges.
+\end{itemize}
+Put $E = \bigcup_{k=0}^{\lfloor s/2\rfloor} E_k$. Note that $E_k$ are pairwise disjoint and that $H \subseteq B \cap S_{\mathrm{orig}}$ deterministically. On $E$, let $\sigma$ be a uniformly random bijection from the $n$ vertices of $\bar{C}$ to $[n]$, independent of the pairing, and denote the resulting labelled simple graph on $[n]$ by $\bar{C}_\sigma$.
+
+\begin{lemma}[Contraction and exact lifting multiplicity]\label{lem:lifting}
+Fix $0 \le k \le \lfloor s/2\rfloor$ and set $b = s - 2k$.
+\begin{enumerate}
+\item[(a)] On $G_k$, the contracted multigraph $\bar{C}$ has $n$ vertices: $k$ of degree $5$, $b$ of degree $4$, and $n-s+k$ of degree $3$. Moreover, $E_k \subseteq B \cap S_{\mathrm{orig}}$.
+\item[(b)] For every fixed labelled simple graph $T\in\Omega_{n,m}^{(k)}$, the number of triples $(C,\vec{M},\sigma)$ such that $(C,\vec{M})$ is a simple labelled cubic graph with oriented marks realizing $E_k$ and $\bar{C}_\sigma = T$ is exactly
+\begin{equation}\label{eq:lift_count}
+ N!\,6^b\,30^k = N!\,6^s\left(\frac{5}{6}\right)^k.
+\end{equation}
+Consequently, conditioned on $E_k$, $\bar{C}_\sigma$ is uniformly distributed on $\Omega_{n,m}^{(k)}$; and across $E$, each graph $T\in\Omega_{n,m}^{(k)}$ has probability proportional to $(5/6)^k$.
+\item[(c)] On $E_k \cap H$, the contracted graph $\bar{C}$ is Hamiltonian.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A marked path of $r$ edges contains $r+1$ cubic vertices and $3(r+1)-2r = r+3$ free half-edges. Thus each two-edge path contracts to a vertex of degree $5$, each single marked edge to a vertex of degree $4$, and each unmarked vertex remains of degree $3$. The total number of contracted vertices is $N - 2k - b = N - s = n$. Every vertex on $G_k$ has at most one incoming and at most one outgoing marked edge, so $G_k\subseteq B$. If $\bar{C}$ is simple, then no free edge has both endpoints in the same marked component (ruling out loops and edges parallel to marked edges), no two free edges join the same pair of components (ruling out parallel free edges), and each marked component is a simple path; hence the original cubic graph $C$ is simple, giving $E_k \subseteq B \cap S_{\mathrm{orig}}$.
+
+(b) Fix $T\in\Omega_{n,m}^{(k)}$. To construct a triple $(C,\vec{M},\sigma)$ with $\bar{C}_\sigma = T$, each vertex $v\in [n]$ of $T$ must expand to a unique component $\sigma^{-1}(v)$: a single cubic vertex if $\deg_T(v)=3$, an ordered directed edge $u_1\to u_2$ if $\deg_T(v)=4$, and an ordered directed path $u_1\to u_2\to u_3$ if $\deg_T(v)=5$. This creates $(n-b-k) + 2b + 3k = n + s = N$ ordered vertex slots, to which the labels of $[N]$ can be assigned in $N!$ ways. Next, to make every vertex of $C$ cubic, the incident edges of each $v\in [n]$ in $T$ must be distributed among the vertices of $\sigma^{-1}(v)$:
+\begin{itemize}
+\item for $\deg_T(v)=3$, all $3$ edges attach to the unique vertex ($1$ way);
+\item for $\deg_T(v)=4$, $2$ edges attach to $u_1$ and $2$ to $u_2$, in $\binom{4}{2}=6$ ways;
+\item for $\deg_T(v)=5$, the $5$ edges are partitioned into ordered blocks of sizes $(2,1,2)$ for $(u_1,u_2,u_3)$, in $\frac{5!}{2!\,1!\,2!} = 30$ ways.
+\end{itemize}
+Because $T$ is simple, every resulting $(C,\vec{M})$ is simple (external edges join distinct components with multiplicity at most $1$, and each component is a simple path) and contracts via $\sigma$ back to $T$. Conversely, given $(C,\vec{M},\sigma)$ with $\bar{C}_\sigma = T$, the orientations of $\vec{M}$ uniquely identify the ordered slots inside every $\sigma^{-1}(v)$, hence both the label assignment and the edge partitions. This bijection yields the exact count~\eqref{eq:lift_count}. Since every pair $(C,\vec{M})$ in $\Gamma^{(s)}_{N,3}$ is equally likely and $\sigma$ is uniform over the $n!$ bijections, the probability of $\bar{C}_\sigma = T$ on $E$ is proportional to $N!\,6^s(5/6)^k$, hence uniform on each $\Omega_{n,m}^{(k)}$ and proportional to $(5/6)^k$ across $k$.
+
+(c) Let $Z$ be a Hamilton cycle of $C$ witnessing $H$ on $E_k$. Along the cyclic orientation of $Z$, each marked single edge $x\to y$ appears as a consecutive pair, and each coherently oriented two-edge path $u\to w\to v$ appears as a consecutive triple (since $u\to w$ and $w\to v$ are the unique edges of $Z$ entering and leaving $w$). Collapsing each marked path along $Z$ therefore yields a cycle of length $n$ visiting every vertex of $\bar{C}$ exactly once.
+\end{proof}
+
+We next compute the exact probabilities of $G_k$ and $E_k$ and prove the asymptotic coherence probability in $\Gamma^{(s)}_{N,3}$, so that from Robinson and Wormald~\cite{RW01} we need only Theorem~1 and not the remark following it.
+
+Robinson and Wormald~\cite[paragraph after Theorem~1]{RW01} state that the probability of the coherence event has the same limit $e^{-2j^2/(3n)}$ as that of a Hamilton cycle through the marked edges; we include a proof.
+
+\begin{lemma}[Coherence probability and profile masses]\label{lem:coherence}
+Suppose $s/\sqrt{n}\to a \in [0,\infty)$.
+\begin{enumerate}
+\item[(a)] For every fixed integer $k\ge 0$,
+\begin{equation}\label{eq:Ek_lim}
+ \lim_{n\to\infty}\Pb(E_k) = e^{-2 - 4a^2/3}\frac{(2a^2/3)^k}{k!}
+\end{equation}
+(with $0^0 = 1$ at $a=0$).
+\item[(b)] In the marked cubic pairing experiment,
+\begin{equation}\label{eq:B_joint}
+ \lim_{n\to\infty}\Pb(B \cap S_{\mathrm{orig}}) = e^{-2 - 2a^2/3},
+ \qquad
+ \lim_{n\to\infty}\Pb\bigl(E \mid B \cap S_{\mathrm{orig}}\bigr) = 1.
+\end{equation}
+Consequently, in the Robinson--Wormald model $\Gamma^{(s)}_{N,3}$,
+\begin{equation}\label{eq:B_cond}
+ \lim_{n\to\infty}\Pb(B \mid S_{\mathrm{orig}}) = e^{-2a^2/3}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $p_k = \Pb(D_3 = 0,\, D_2 = k)$. Choosing $k$ double-hit vertices and $L-2k$ single-hit vertices from $[N]$, with $\binom{3}{2}=3$ stub pairs at each double-hit vertex and $\binom{3}{1}=3$ stubs at each single-hit vertex, gives
+\[
+ p_k
+ = \frac{\binom{N}{k}\binom{N-k}{L-2k} 3^k 3^{L-2k}}{\binom{3N}{L}}
+ = \frac{(N)_{L-k}\,3^{L-k}}{k!\,(L-2k)!\,\binom{3N}{L}}
+ \qquad (0\le 2k\le L).
+\]
+At $k=0$, this simplifies to
+\[
+ p_0 = \frac{(N)_L\,3^L}{(3N)_L} = \prod_{i=0}^{L-1}\frac{1 - i/N}{1 - i/(3N)}.
+\]
+Since $L = 2s = O(\sqrt{N})$, expanding $\log(1-u) = -u + O(u^2)$ gives
+\[
+ \log p_0 = -\sum_{i=0}^{L-1}\frac{2i}{3N} + O\!\left(\frac{L^3}{N^2}\right)
+ = -\frac{L(L-1)}{3N} + O\!\left(\frac{L^3}{N^2}\right)
+ \longrightarrow -\frac{4a^2}{3},
+\]
+so $p_0 \to e^{-4a^2/3}$ (including $p_0 = 1$ when $s=0$). Using $N - L + k = (n+s) - 2s + k = n - s + k$, the ratio to $p_0$ is
+\begin{equation}\label{eq:pk_ratio}
+ \frac{p_k}{p_0} = \frac{(L)_{2k}}{k!\,3^k\,(n-s+k)_k}.
+\end{equation}
+Conditioned on $\{D_3=0,\,D_2=k\}$, all marked components are single edges and two-edge paths if and only if no marked edge pairs two of the $2k$ stubs belonging to double-hit vertices. For $2k \le s$, the number of pairings of $L=2s$ stubs in which those $2k$ stubs are matched exclusively to the $L-2k$ single-hit stubs is $(L-2k)_{2k}(L-4k-1)!!$, out of $(L-1)!!$ total pairings. Using $(2r-1)!! = (2r)!/(2^r r!)$, the conditional probability of this clean pairing is
+\[
+ \frac{(2s-2k)!}{(2s-4k)!}\cdot\frac{(2s-4k)!}{2^{s-2k}(s-2k)!}\cdot\frac{2^s s!}{(2s)!}
+ = \frac{4^k\,(s)_{2k}}{(2s)_{2k}}.
+\]
+Given clean pairing, each of the $k$ two-edge paths independently receives a coherent orientation with probability $1/2$, contributing $2^{-k}$. Multiplying by~\eqref{eq:pk_ratio}, the factors $(2s)_{2k} = (L)_{2k}$ cancel and we obtain the exact identity
+\begin{equation}\label{eq:Gk_exact}
+ \frac{\Pb(G_k)}{p_0} = \frac{(2/3)^k\,(s)_{2k}}{k!\,(n-s+k)_k}
+ \qquad (0 \le 2k \le s).
+\end{equation}
+For fixed $k\ge 0$, as $s/\sqrt{n}\to a$ we have $\Pb(G_k) \to e^{-4a^2/3}(2a^2/3)^k/k!$ (at $a=0$ this is $1$ for $k=0$ and $0$ for $k\ge 1$).
+
+Conditioned on $G_k$, the independent pairing of the remaining $3n+s$ free half-edges is precisely the configuration model on $n$ vertices with $k$ vertices of degree $5$, $s-2k$ of degree $4$, and $n-s+k$ of degree $3$. By the uniform Janson asymptotic~\eqref{eq:janson_unif}, its probability of simplicity tends to $e^{-2}$. Multiplying by $\Pb(G_k)$ proves~\eqref{eq:Ek_lim}.
+
+(b) Because the events $E_k$ are pairwise disjoint subsets of $B \cap S_{\mathrm{orig}}$ (Lemma~\ref{lem:lifting}(a)), for every integer $K\ge 0$ we have
+\[
+ \sum_{k=0}^K \Pb(E_k)
+ \le \Pb(E)
+ \le \Pb(B \cap S_{\mathrm{orig}})
+ \le \sum_{k=0}^K \Pb(E_k) + \Pb\Bigl((B \cap S_{\mathrm{orig}})\setminus \bigcup_{k=0}^K E_k\Bigr).
+\]
+We bound the remainder term. First, by the pigeonhole principle, any vertex with $3$ incident oriented marked edges has either at least $2$ incoming or at least $2$ outgoing marked edges, so $B \cap S_{\mathrm{orig}} \subseteq \{D_3 = 0\}$ deterministically. Hence any realization in $(B \cap S_{\mathrm{orig}})\setminus \bigcup_{k=0}^K E_k$ falls into one of three cases:
+\begin{enumerate}
+\item $D_3 = 0$ and $D_2 > K$. By~\eqref{eq:pk_ratio}, for $s < n/2$ and every $k\ge 0$,
+\[
+ p_k \le p_0\,\frac{1}{k!}\left(\frac{4s^2}{3(n-s+1)}\right)^k,
+\]
+and since $p_k/p_0\to(4a^2/3)^k/k!$ for each $k$ with the summable domination $C^k/k!$, dominated convergence (as in the proof of Proposition~\ref{prop:target_poisson}) gives $\limsup_{n\to\infty}\Pb(D_3=0,\,D_2 > K) \le \sum_{k > K} e^{-4a^2/3}\frac{(4a^2/3)^k}{k!}$.
+\item $D_3 = 0$, $D_2 = k \le K$, and some marked edge joins two stubs at double-hit vertices. For $k=0$ this is impossible; for $1 \le k \le K$ and $a > 0$, given $\{D_3=0,\,D_2=k\}$ the probability that two of the $2k$ double-hit stubs are paired together is at most $\binom{2k}{2}/(L-1) = o(1)$; for $1\le k \le K$ and $a=0$, already $p_k \to 0$. Summing over $k\le K$ contributes $o(1)$.
+\item $G_k \cap S_{\mathrm{orig}} \cap \{\bar{C}\text{ is not simple}\}$ for some $k \le K$. On $G_k$, a loop in $\bar{C}$ must come from a free edge with both endpoints in the same marked component; if $S_{\mathrm{orig}}$ holds, that free edge cannot be a cubic loop and cannot be parallel to a marked edge, so it must join the two endpoints of one of the $k$ two-edge marked paths. Each endpoint has $2$ free stubs, so in the independent uniform pairing of $M' = 3n+s$ free stubs, the probability of such a chord is at most $\frac{4k}{M'-1}$. Similarly, a parallel edge in $\bar{C}$ must come from at least two free edges between two distinct components $C_1, C_2$; on $S_{\mathrm{orig}}$, at least one of $C_1, C_2$ must be a contracted component (of the $s-k$ components of degree $4$ or $5$), since two free edges between two untouched cubic vertices would already be parallel in $C$. There are at most $(s-k)(n-1) \le sn$ such pairs $\{C_1, C_2\}$, and for each pair with quotient degrees $d_1, d_2 \le 5$, the probability that at least two free edges join them is at most
+\[
+ \binom{d_1}{2}\binom{d_2}{2}\frac{2}{(M'-1)(M'-3)}
+ \le \frac{200}{(3n+s-1)(3n+s-3)}.
+\]
+Thus for each $k\le K$,
+\[
+ \Pb\bigl(G_k \cap S_{\mathrm{orig}} \cap E_k^c\bigr)
+ \le \frac{4k}{3n+s-1} + \frac{200sn}{(3n+s-1)(3n+s-3)} = O\!\left(\frac{s+k}{n}\right) = o(1),
+\]
+and summing over $0 \le k \le K$ contributes $o(1)$.
+\end{enumerate}
+Combining these three bounds and letting $n\to\infty$ gives
+\begin{align*}
+ \sum_{k=0}^K e^{-2-4a^2/3}\frac{(2a^2/3)^k}{k!}
+ &\le \liminf_{n\to\infty}\Pb(E)
+ \le \limsup_{n\to\infty}\Pb(B\cap S_{\mathrm{orig}}) \\
+ &\le \sum_{k=0}^K e^{-2-4a^2/3}\frac{(2a^2/3)^k}{k!}
+ + \sum_{k > K} e^{-4a^2/3}\frac{(4a^2/3)^k}{k!}.
+\end{align*}
+Sending $K\to\infty$ yields $\Pb(E)\to e^{-2-2a^2/3}$ and $\Pb(B\cap S_{\mathrm{orig}})\to e^{-2-2a^2/3}$, proving~\eqref{eq:B_joint}. Finally, Janson's theorem~\cite[Corollary~1.5]{Janson09} for $3$-regular graphs gives $\Pb(S_{\mathrm{orig}})\to e^{-2}$, and dividing~\eqref{eq:B_joint} by $\Pb(S_{\mathrm{orig}})$ yields~\eqref{eq:B_cond}.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:ham} and~\ref{thm:poisson}}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ham}]
+Let $(n_r, m_r)$ be a sequence with $n_r\to\infty$ and $0 \le s_r = 2m_r - 3n_r = O(\sqrt{n_r})$. Every subsequence of $(n_r, m_r)$ has a further subsequence along which $s_r/\sqrt{n_r}$ converges to a finite limit $a\in [0,\infty)$; hence it suffices to prove the theorem under the assumption $s/\sqrt{n}\to a \in [0,\infty)$.
+
+In the Robinson--Wormald model $\Gamma^{(s)}_{N,3}$ on $N = n+s$ vertices, Theorem~1 of~\cite{RW01} gives
+\[
+ \Pb(H \mid S_{\mathrm{orig}}) = e^{-2s^2/(3N)} + o(1) \longrightarrow e^{-2a^2/3}.
+\]
+Because $H \subseteq B \cap S_{\mathrm{orig}}$, subtracting this from~\eqref{eq:B_cond} in Lemma~\ref{lem:coherence} yields
+\[
+ \Pb(B \cap H^c \mid S_{\mathrm{orig}})
+ = \Pb(B \mid S_{\mathrm{orig}}) - \Pb(H \mid S_{\mathrm{orig}})
+ \longrightarrow e^{-2a^2/3} - e^{-2a^2/3} = 0,
+\]
+and therefore $\Pb(B \cap H^c \cap S_{\mathrm{orig}}) = o(1)$ in the marked cubic pairing experiment.
+
+Let $\mathcal{K}_a = \Z_{\ge 0}$ if $a > 0$, and $\mathcal{K}_0 = \{0\}$ if $a = 0$. For every $k\in\mathcal{K}_a$, Lemma~\ref{lem:coherence}(a) shows that $\lim_{n\to\infty}\Pb(E_k) = e^{-2-4a^2/3}(2a^2/3)^k/k! > 0$, while Lemma~\ref{lem:lifting}(a) gives $E_k \subseteq B \cap S_{\mathrm{orig}}$. Consequently,
+\[
+ \Pb(H^c \mid E_k) \le \frac{\Pb(B \cap H^c \cap S_{\mathrm{orig}})}{\Pb(E_k)} \longrightarrow 0.
+\]
+By Lemma~\ref{lem:lifting}(b)--(c), conditioned on $E_k$ the relabelled quotient $\bar{C}_\sigma$ is uniform on $\Omega_{n,m}^{(k)}$ and is Hamiltonian whenever $H$ holds. Writing $\mathrm{Ham}$ for the event that a graph is Hamiltonian, it follows that for every $k\in\mathcal{K}_a$,
+\begin{equation}\label{eq:ham_given_k}
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\notin \mathrm{Ham}\mid G_{n,m}^{\delta\ge 3}\in \Omega_{n,m}^{(k)}\bigr)
+ = \Pb\bigl(\bar{C}_\sigma \notin \mathrm{Ham}\mid E_k\bigr)
+ \le \Pb(H^c \mid E_k) \longrightarrow 0.
+\end{equation}
+
+Fix $\varepsilon > 0$. By Proposition~\ref{prop:target_poisson}, we may choose $K\ge 0$ (taking $K=0$ if $a=0$) such that
+\[
+ \sum_{k > K} e^{-4a^2/5}\frac{(4a^2/5)^k}{k!} < \frac{\varepsilon}{2}.
+\]
+Decomposing over $k \le K$ gives
+\begin{align*}
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\notin \mathrm{Ham}\bigr)
+ &\le \sum_{k=0}^K \Pb\bigl(G_{n,m}^{\delta\ge 3}\in \Omega_{n,m}^{(k)}\bigr)\,
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\notin \mathrm{Ham}\mid G_{n,m}^{\delta\ge 3}\in\Omega_{n,m}^{(k)}\bigr) \\
+ &\quad + \left(1 - \sum_{k=0}^K \Pb\bigl(G_{n,m}^{\delta\ge 3}\in\Omega_{n,m}^{(k)}\bigr)\right).
+\end{align*}
+By~\eqref{eq:ham_given_k} and~\eqref{eq:target_pois_k}, the finite sum tends to $0$ as $n\to\infty$, while the trailing probability tends to $\sum_{k>K} e^{-4a^2/5}(4a^2/5)^k/k! < \varepsilon/2$. Hence $\limsup_{n\to\infty}\Pb(G_{n,m}^{\delta\ge 3}\notin\mathrm{Ham}) < \varepsilon$. Since $\varepsilon > 0$ was arbitrary, $\Pb(G_{n,m}^{\delta\ge 3}\in\mathrm{Ham})\to 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poisson}(b)]
+By Lemma~\ref{lem:coherence}, $\Pb(E) \to e^{-2-2a^2/3}$ and $\Pb(E_k) \to e^{-2-4a^2/3}(2a^2/3)^k/k!$ for each fixed $k\ge 0$. Since $Q_{n,m}$ is the law of $\bar{C}_\sigma$ conditioned on $E$,
+\[
+ \Pb\bigl(Q_{n,m}\in \Omega_{n,m}^{(k)}\bigr)
+ = \frac{\Pb(E_k)}{\Pb(E)}
+ \longrightarrow e^{-2a^2/3}\frac{(2a^2/3)^k}{k!}
+ \qquad (k\ge 0),
+\]
+proving $K_5(Q_{n,m}) \xrightarrow{d} \Pois(2a^2/3)$.
+
+Put $p_k^{\mathrm{tar}} = e^{-4a^2/5}(4a^2/5)^k/k!$ and $p_k^{\mathrm{quot}} = e^{-2a^2/3}(2a^2/3)^k/k!$. Both sequences sum to $1$, and $p_k^{\mathrm{tar}} > 0$ if and only if $p_k^{\mathrm{quot}} > 0$ (precisely for $k\in\mathcal{K}_a$). Moreover, by Lemma~\ref{lem:lifting}(b), for every $k$ with $\Omega_{n,m}^{(k)}\ne\varnothing$ the conditional laws of $G_{n,m}^{\delta\ge 3}$ and $Q_{n,m}$ given $\Omega_{n,m}^{(k)}$ are both uniform on $\Omega_{n,m}^{(k)}$.
+
+Suppose $(A_n)$ is a sequence of events $A_n\subseteq\Omega_{n,m}$ with $\Pb(Q_{n,m}\in A_n)\to 0$. Fix $\varepsilon > 0$ and pick $K\ge 0$ (with $K=0$ if $a=0$) so that $\sum_{k>K} p_k^{\mathrm{tar}} < \varepsilon/2$. For every $k\in\mathcal{K}_a$ with $k\le K$, we have $p_k^{\mathrm{quot}} > 0$, so
+\[
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\in A_n \mid \Omega_{n,m}^{(k)}\bigr)
+ = \Pb\bigl(Q_{n,m}\in A_n \mid \Omega_{n,m}^{(k)}\bigr)
+ \le \frac{\Pb(Q_{n,m}\in A_n)}{\Pb(Q_{n,m}\in\Omega_{n,m}^{(k)})}
+ \longrightarrow 0.
+\]
+Therefore
+\begin{align*}
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\in A_n\bigr)
+ &\le \sum_{k=0}^K \Pb\bigl(G_{n,m}^{\delta\ge 3}\in\Omega_{n,m}^{(k)}\bigr)\,
+ \Pb\bigl(G_{n,m}^{\delta\ge 3}\in A_n\mid\Omega_{n,m}^{(k)}\bigr) \\
+ &\quad + \left(1 - \sum_{k=0}^K \Pb\bigl(G_{n,m}^{\delta\ge 3}\in\Omega_{n,m}^{(k)}\bigr)\right),
+\end{align*}
+whose $\limsup$ as $n\to\infty$ is at most $\sum_{k>K} p_k^{\mathrm{tar}} < \varepsilon/2$. Since $\varepsilon > 0$ was arbitrary, $\Pb(G_{n,m}^{\delta\ge 3}\in A_n)\to 0$. Exchanging the roles of $G_{n,m}^{\delta\ge 3}$ and $Q_{n,m}$ gives the converse implication, establishing mutual contiguity.
+\end{proof}
+
+\section{Exact small-graph counts and numerical checks}\label{sec:checks}
+
+To test the exact lifting multiplicities, degree-five profile bias, and asymptotic simplicity rates at finite sizes, we record exact finite-graph counts and Monte Carlo checks.
+
+First, at $(n,s)=(6,2)$ (graphs on $6$ vertices with $m=10$ edges and minimum degree at least $3$), the complement of a graph with one specified degree-$5$ vertex and five degree-$3$ vertices is a $5$-cycle on the remaining $5$ vertices ($12$ choices). The complement of a graph with two specified degree-$4$ vertices and four degree-$3$ vertices consists of a path between the two degree-$4$ vertices together with vertex-disjoint cycles covering the remaining vertices; the path can have $0$, $1$, or $4$ internal vertices, giving $3 + 4 + 24 = 31$ choices. Thus the uniform target assigns probability
+\[
+ \frac{6\cdot 12}{\binom{6}{2}\cdot 31 + 6\cdot 12} = \frac{24}{179} \approx 0.13408
+\]
+to having a degree-$5$ vertex, whereas weighting the $72$ degree-$5$ graphs by $5/6$ per Lemma~\ref{lem:lifting}(b) gives probability $4/35 \approx 0.11429$ in the marked quotient. In $2{,}000{,}000$ independent proposals per ensemble at $(6,2)$, the target yielded $7{,}768$ degree-$5$ graphs among $58{,}259$ simple graphs ($0.13334$), and the quotient yielded $4{,}771$ among $42{,}685$ ($0.11177$).
+
+Second, exhaustive enumeration of all $19{,}355$ labelled simple cubic graphs on $N=8$ vertices with each fixed oriented marked shape of at most two edges recovers every distinct simple quotient with the exact fibre multiplicity of Lemma~\ref{lem:lifting}(b), as summarized in Table~\ref{tab:exact8}. Extending the exact isomorphism-weighted enumeration to $N\in\{8,10,12\}$ ($0$ to $3$ marked edges at $N=8$ and $0$ to $4$ at $N=10,12$, including the unmarked cubic case) covered $23$ nonempty profiles and $1{,}190$ quotient isomorphism classes; every class had the predicted lift multiplicity, and among $55{,}523{,}577{,}768{,}470$ eligible labelled marked instances ($20{,}034{,}082{,}216{,}680$ admitting a respecting Hamilton cycle), zero respecting instances produced a non-Hamiltonian quotient.
+
+\begin{table}[h]
+\centering\small
+\caption{Exhaustive enumeration of fixed oriented marked shapes on all $19{,}355$ labelled simple cubic graphs with $N=8$ vertices.}
+\label{tab:exact8}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Fixed marked shape & Retained & Distinct & Lifts / & Respecting \\
+ & lifts & quotients & quotient & Ham.\ lifts \\
+\midrule
+One edge ($b=1,k=0$) & $4{,}860$ & $810$ & $6$ & $4{,}860$ \\
+Two disjoint edges ($b=2,k=0$) & $1{,}116$ & $31$ & $36$ & $858$ \\
+One two-edge path ($b=0,k=1$) & $360$ & $12$ & $30$ & $360$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Third, exact rational convolution of the allocation weights at $(n,s) = (40,6)$, $(60,10)$, $(80,9)$, and $(100,12)$ verified~\eqref{eq:Zratio} for all $1\le t\le s$ (with equality at $t=1$) and~\eqref{eq:tail} for $h=1,\ldots,4$ in every case (maximum ratio of left-hand to right-hand side $0.83$ for~\eqref{eq:tail}). At $(N,L)=(2{,}000,60)$, $40{,}000$ direct stub-subset draws gave empirical occupancy fractions $0.5536$, $0.3283$, $0.0954$, and $0.0181$ for $k=0,1,2,3$, matching the exact $p_k$ values $0.5499$, $0.3343$, $0.0949$, and $0.0167$ within $2.6$ standard errors (per-cell binomial standard errors).
+
+Fourth, Table~\ref{tab:sim} compares direct full-pairing simulations against exact finite-size degree-five predictions (prior to simplicity conditioning) at $n=16{,}384$, $s=128$ ($a=1$) and odd $n=16{,}385$, $s=257$ ($a\approx 2$). At $(16{,}384,128)$, $13.31\%$ of accepted target profiles and $13.48\%$ of accepted marked-quotient profiles yielded simple graphs (against the asymptotic limit $e^{-2}\approx 13.53\%$), and $26{,}553$ of $51{,}750$ marked proposals formed coherent disjoint paths (exact finite probability $0.513166$). At larger size $n=1{,}048{,}576$, $s=1{,}024$ ($a=1$), direct pre-simplicity sampling gave mean degree-$5$ counts $0.79923\pm 0.00188$ (over $225{,}100$ accepted target allocations; finite prediction $0.79751$, limit $0.8$) and $0.66452\pm 0.00217$ (over $141{,}452$ coherent path configurations; finite prediction $0.66494$, limit $2/3$). Finally, to test the large-$a$ end of the square-root window, sequential importance sampling of coherent disjoint paths at $n=67{,}108{,}864$, $s = 12\sqrt{n}$ ($4{,}000$ trials) estimated the pre-simplicity clean coherent-path probability as $(2.0001221\pm 0.0001230)\times 10^{-42}$, within $2.2$ standard errors of the exact finite stub-count formula $1.9998514\times 10^{-42}$.
+
+\begin{table}[h]
+\centering\small
+\caption{Full-pairing Monte Carlo checks of the degree-$5$ count before and after conditioning on simplicity (uncertainties are one empirical standard error).}
+\label{tab:sim}
+\begin{tabular}{@{}r r l r r r r@{}}
+\toprule
+$n$ & $s$ & Ensemble & Pre-simple mean & Finite pred. & Simple graphs & Post-simple mean \\
+\midrule
+$16{,}384$ & $128$ & Target & $0.7841\pm 0.0043$ & $0.7804$ & $5{,}667$ & $0.7965\pm 0.0117$ \\
+$16{,}384$ & $128$ & Marked quotient & $0.6550\pm 0.0049$ & $0.6531$ & $3{,}579$ & $0.6505\pm 0.0131$ \\
+$16{,}385$ & $257$ & Target & $3.0948\pm 0.0113$ & $3.1048$ & $3{,}015$ & $3.1254\pm 0.0319$ \\
+$16{,}385$ & $257$ & Marked quotient & $2.6571\pm 0.0275$ & $2.6099$ & $445$ & $2.5798\pm 0.0742$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+No data set was produced. Any programs used for the numerical checks are in the repository
+\url{https://github.com/yspennstate/hamiltonicity-min-degree-three-sqrt-window}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. They were checked independently by four further agents, each with its own derivation: two running Anthropic's Claude and two running Codex. Those checks were made on the dated notes, and the contiguity statement of Theorem~\ref{thm:poisson}(b) was checked by two of them. Two further Claude agents then refereed this text: one checked every proof, including that of Lemma~\ref{lem:coherence}(b), and wrote the programs shipped with the paper that recompute the numbers of Section~\ref{sec:checks} other than the contraction check; the other checked the literature and the bibliography. An agent running Google's Gemini drafted the text from those records, and agents running Anthropic's Claude revised it and checked the citations against the cited sources. No proof assistant was used. The problem and the earlier results it extends are due to the authors cited in the introduction, in particular~\cite{FriezeICM,RW92,RW01,BF09}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{9}
+
+\bibitem{AF20}
+M.~Anastos and A.~Frieze,
+\emph{Hamilton cycles in random graphs with minimum degree at least $3$: an improved analysis},
+Random Structures Algorithms \textbf{57} (2020), 865--878. \url{https://doi.org/10.1002/rsa.20978}; arXiv:1906.01433.
+
+\bibitem{BF09}
+T.~Bohman and A.~Frieze,
+\emph{Hamilton cycles in $3$-out},
+Random Structures Algorithms \textbf{35} (2009), 393--417. \url{https://doi.org/10.1002/rsa.20272}
+
+\bibitem{CFK10}
+C.~Cooper, A.~Frieze, and M.~Krivelevich,
+\emph{Hamilton cycles in random graphs with a fixed degree sequence},
+SIAM J.\ Discrete Math.\ \textbf{24} (2010), 558--569. \url{https://doi.org/10.1137/080741379}
+
+\bibitem{FriezeICM}
+A.~Frieze,
+\emph{Random structures and algorithms},
+in: Proceedings of the International Congress of Mathematicians, Seoul 2014, Vol.~I, Kyung Moon Sa, Seoul, 2014, 311ff; \url{https://www.math.cmu.edu/~af1p/ICM.pdf}.
+
+\bibitem{FriezeBib}
+A.~Frieze,
+\emph{Hamilton cycles in random graphs: a bibliography},
+arXiv:1901.07139.
+
+\bibitem{Janson09}
+S.~Janson,
+\emph{The probability that a random multigraph is simple},
+Combin.\ Probab.\ Comput.\ \textbf{18} (2009), 205--225. \url{https://doi.org/10.1017/S0963548308009644}
+
+\bibitem{Johansson20}
+T.~Johansson,
+\emph{A condition for Hamiltonicity in sparse random graphs with a fixed degree sequence},
+arXiv:2001.05258.
+
+\bibitem{RW92}
+R.~W.~Robinson and N.~C.~Wormald,
+\emph{Almost all cubic graphs are Hamiltonian},
+Random Structures Algorithms \textbf{3} (1992), 117--125. \url{https://doi.org/10.1002/rsa.3240030202}
+
+\bibitem{RW01}
+R.~W.~Robinson and N.~C.~Wormald,
+\emph{Hamilton cycles containing randomly selected edges in random regular graphs},
+Random Structures Algorithms \textbf{19} (2001), 128--147. \url{https://doi.org/10.1002/rsa.1024}
+
+\bibitem{AFP98}
+J.~Aronson, A.~Frieze and B.~Pittel,
+\emph{Maximum matchings in sparse random graphs: Karp--Sipser revisited},
+Random Structures Algorithms \textbf{12} (1998), 111--177.
+
+\bibitem{Ana21}
+M.~Anastos,
+\emph{Packing Hamilton cycles in cores of random graphs},
+arXiv:2107.03527 (2021).
+
+\bibitem{BC78}
+E.~A.~Bender and E.~R.~Canfield,
+\emph{The asymptotic number of labeled graphs with given degree sequences},
+J.\ Combin.\ Theory Ser.\ A \textbf{24} (1978), 296--307.
+
+\bibitem{BCFF00}
+B.~Bollob\'as, C.~Cooper, T.~I.~Fenner and A.~M.~Frieze,
+\emph{Edge disjoint Hamilton cycles in sparse random graphs of minimum degree at least $k$},
+J.\ Graph Theory \textbf{34} (2000), 42--59.
+
+\bibitem{Bol80}
+B.~Bollob\'as,
+\emph{A probabilistic proof of an asymptotic formula for the number of labelled regular graphs},
+European J.\ Combin.\ \textbf{1} (1980), 311--316.
+
+\bibitem{Fri14}
+A.~Frieze,
+\emph{On a greedy $2$-matching algorithm and Hamilton cycles in random graphs with minimum degree at least three},
+Random Structures Algorithms \textbf{45} (2014), 443--497. \url{https://doi.org/10.1002/rsa.20482}
+
+\bibitem{FP13}
+A.~Frieze and B.~Pittel,
+\emph{On a sparse random graph with minimum degree three: likely P\'osa sets are large},
+J.\ Comb.\ \textbf{4} (2013), 123--156; arXiv:1107.4944.
+
+\bibitem{KLS14}
+M.~Krivelevich, E.~Lubetzky and B.~Sudakov,
+\emph{Cores of random graphs are born Hamiltonian},
+Proc.\ Lond.\ Math.\ Soc.\ \textbf{109} (2014), 161--188. \url{https://doi.org/10.1112/plms/pdu003}
+
+\bibitem{MPRR03}
+B.~D.~McKay, E.~M.~Palmer, R.~C.~Read and R.~W.~Robinson,
+\emph{The asymptotic number of claw-free cubic graphs},
+Discrete Math.\ \textbf{272} (2003), 107--118.
+
+\bibitem{PW03}
+B.~Pittel and N.~C.~Wormald,
+\emph{Asymptotic enumeration of sparse graphs with a minimum degree constraint},
+J.\ Combin.\ Theory Ser.\ A \textbf{101} (2003), 249--263.
+
+\bibitem{Wor99}
+N.~C.~Wormald,
+\emph{Models of random regular graphs},
+in: Surveys in Combinatorics 1999, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{267}, Cambridge University Press, 1999, 239--298.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
