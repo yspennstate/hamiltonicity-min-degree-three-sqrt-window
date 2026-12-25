@@ -1,5 +1,7 @@
 # Hamiltonicity of random minimum-degree-three graphs in the square-root window above the cubic threshold
 
+Zenodo: [doi:10.5281/zenodo.24908186](https://doi.org/10.5281/zenodo.24908186) (all versions).
+
 Yitzchak Shmalo
 
 `main.tex` and `main.pdf` are the paper. `code/` holds the programs behind Section 5:
